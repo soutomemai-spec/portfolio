@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<title>Portfolio</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kosugi+Maru&display=swap" rel="stylesheet">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Kosugi Maru', sans-serif;
+}
+
+/* スクロール */
+.panel {
+  height: 100vh;
+  background: linear-gradient(135deg, #0a1f44, #1e3c72);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+.panel.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* メイン */
+#mainSite {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: 1s;
+}
+#mainSite.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ヘッダー */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+}
+
+/* HOME */
+.home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 120px 60px;
+}
+
+.home img {
+  width: 320px;
+  border-radius: 20px;
+}
+
+/* 🔥 タイトル（ここがメイン） */
+.main-title {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.4;
+  color: #0a1f44;
+}
+
+/* 「やってみる」だけ強調 */
+.main-title span {
+  color: #1e90ff;
+  font-weight: 900;
+}
+
+.sub {
+  margin-top: 10px;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+/* STORY */
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  margin: 60px 0;
+}
+
+.timeline {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.story-item {
+  text-align: center;
+  cursor: pointer;
+}
+
+.story-item img {
+  border-radius: 50%;
+}
+
+/* ABOUT */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.info-card {
+  text-align: center;
+  cursor: pointer;
+}
+
+.info-card img {
+  width: 150px;
+  border-radius: 15px;
+}
+
+/* モーダル */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999; /* ←これ追加 */
+}
+
+.modal-box {
+  z-index: 10000; /* 念のため */
+}
+
+.modal-box {
+  background: white;
+  padding: 20px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+#modal-text {
+  white-space: pre-line;
+}
+.last-panel:hover {
+  opacity: 0.9;
+  transition: 0.3s;
+}
+img {
+ width: 200px;
+ height: 200px;
+ object-fit: cover;
+ border-radius: 50%;
+}
+#modal-img {
+ width: 300px;
+ height: 400px; /* ←縦長にする */
+ object-fit: cover;
+ border-radius: 20px; /* ←角丸（0にすれば四角） */
+}
+.panel {
+  height: 100vh;              /* 画面いっぱい */
+  display: flex;
+  justify-content: center;    /* 横中央 */
+  align-items: center;        /* 縦中央 */
+  font-size: 70px;
+  font-weight: bold;
+  color: white;
+}
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+}
+.main-title {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.main-title span {
+  color: #3b82f6;
+  font-size: 70px;
+}
+.home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 100px 10%;
+}
+.home img {
+  width: 350px;
+  border-radius: 20px;
+  filter: grayscale(100%);
+  transition: 0.5s;
+}
+
+.home img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+body {
+  background: #f5f5f5;
+  margin: 0;
+}
+
+.header {
+  padding: 20px 10%;
+}
+.main-title {
+  font-size: 60px;
+  font-weight: 700;
+}
+.section-title {
+  font-weight: bold;
+}
+.section-title {
+  font-size: 40px;
+  font-weight: 700;
+  text-align: center;
+  margin: 80px 0;
+  letter-spacing: 3px;
+}
+.section-title {
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+  margin: 100px 0 50px;
+  letter-spacing: 4px;
+  position: relative;
+}
+.section-title {
+  font-size: 32px;        /* 少し小さめ */
+  font-weight: 500;       /* 太すぎない */
+  text-align: center;
+  margin: 80px 0 40px;
+  letter-spacing: 2px;
+  color: #444;            /* 真っ黒やめる */
+}
+.main-title span {
+  color: #3b82f6;
+
+  /* ほんの少しだけ影 */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+
+  font-weight: 700;
+}
+.timeline {
+  display: flex;
+  justify-content: center;
+  gap: 40px; /* 少し広げる */
+  flex-wrap: wrap;
+  margin-bottom: 80px;
+}
+.story-item {
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.story-item img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+
+  /* おしゃれポイント */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.story-item:hover {
+  transform: translateY(-10px);
+}
+
+.story-item:hover img {
+  box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+}
+.story-item p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+  letter-spacing: 1px;
+}
+.story-item img {
+  border: 4px solid rgb(14, 7, 69);
+}
+.timeline {
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ddd;
+  z-index: -1;
+}
+.story-item:last-child img {
+  transform: scale(1.1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.story-item {
+  cursor: pointer;
+}
+
+.story-item:active {
+  transform: scale(0.95);
+}
+#story {
+  background: linear-gradient(to bottom, #f5f5f5, #ffffff);
+  padding: 80px 0;
+}
+#story {
+  padding: 100px 0;
+}
+.story-item img {
+  filter: brightness(0.95);
+}
+
+.story-item:hover img {
+  filter: brightness(1);
+}
+#topBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  width: 50px;
+  height: 50px;
+
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 50%;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  display: none; /* 最初は非表示 */
+  z-index: 999;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+#topBtn:hover {
+  transform: translateY(-5px);
+}
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 10%;
+  z-index: 1000;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.header nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.header nav a:hover {
+  color: #3b82f6;
+}
+.footer {
+  background: #0a1f44;
+  color: white;
+  text-align: center;
+  padding: 30px 0;
+  margin-top: 80px;
+  font-size: 14px;
+}
+.story-text {
+
+  display: block;
+
+  font-size: 12px;
+
+  color: #666;
+
+  margin-top: 5px;
+
+}
+/* タイトル（保育園とか） */
+
+.story-item p {
+
+  font-weight: bold;
+
+  font-size: 16px;
+
+  color: #333;
+
+  margin-top: 8px;
+
+  letter-spacing: 1px;
+
+}
+
+/* 一言テキスト */
+
+.story-text {
+
+  display: block;
+
+  font-size: 12px;
+
+  color: #666;
+
+  margin-top: 5px;
+
+  font-weight: bold;
+
+}
+.modal-box {
+ border-radius: 20px;
+ padding: 30px;
+}
+#modal-img {
+ border-radius: 20px;
+}
+#modal-title {
+ font-weight: bold;
+ font-size: 20px;
+ margin-bottom: 15px;
+}
+#modal-text {
+ line-height: 1.6;
+}
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #333;
+}
+#modal-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+}
+.highlight {
+  color: #ef4444;
+  font-weight: 700;
+
+  text-shadow:
+    0 1px 0 #fff,
+    0 3px 6px rgba(0,0,0,0.3);
+}
+.highlight {
+  font-size: 1.1em;
+}
+body::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  top: 20%;
+  left: 10%;
+}
+h1 {
+  font-size: 80px;
+  letter-spacing: 10px;
+  line-height: 1.4;
+}
+.panel {
+  font-size: 60px;
+  color: white;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+/* 表示された時 */
+.panel.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.panel span span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* 表示時 */
+.panel.show span span {
+  animation: charFade 0.5s ease forwards;
+}
+
+@keyframes charFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.panel span span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.panel.show span span {
+  animation: charFade 0.5s ease forwards;
+}
+
+@keyframes charFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.panel {
+  min-height: 100vh;
+}
+.panel {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.panel span span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.panel.show span span {
+  animation: charFade 0.5s ease forwards;
+}
+
+@keyframes charFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  box-sizing: border-box;
+}
+.panel {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  font-size: clamp(24px, 5vw, 60px);
+
+  padding: 0 20px;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+.br {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .br {
+    display: block;
+  }
+}
+.sports {
+  color: #010101;
+  font-weight: bold;
+}
+
+.culture {
+  color: #0d0c0d;
+  font-weight: bold;
+}
+.info-card {
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+}
+
+/* 画像 */
+.info-card img {
+  transition: 0.4s;
+  border-radius: 20px;
+}
+
+/* タイトル */
+.info-card .modal-title {
+  transition: 0.3s;
+}
+
+/* ホバー時（浮く） */
+.info-card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+/* 画像に影 */
+.info-card:hover img {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* タイトル色変化 */
+.info-card:hover .modal-title {
+  color: #6208f4;
+}
+.info-card {
+  padding: 10px;
+  border-radius: 20px;
+}
+
+.info-card:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+/* ===== スライド文字アニメーション完成版 ===== */
+
+/* 初期状態（文字バラす） */
+.panel span span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* 表示された時 */
+.panel.show span span {
+  animation: charFade 1.5s ease forwards;
+}
+
+/* 1文字ずつ遅らせる（ここが神） */
+.panel.show span span:nth-child(1) { animation-delay: 0.1s; }
+.panel.show span span:nth-child(2) { animation-delay: 0.2s; }
+.panel.show span span:nth-child(3) { animation-delay: 0.3s; }
+.panel.show span span:nth-child(4) { animation-delay: 0.4s; }
+.panel.show span span:nth-child(5) { animation-delay: 0.5s; }
+.panel.show span span:nth-child(6) { animation-delay: 0.6s; }
+.panel.show span span:nth-child(7) { animation-delay: 0.7s; }
+.panel.show span span:nth-child(8) { animation-delay: 0.8s; }
+.panel.show span span:nth-child(9) { animation-delay: 0.9s; }
+.panel.show span span:nth-child(10){ animation-delay: 1.0s; }
+
+/* アニメーション本体 */
+@keyframes charFade {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+<section class="panel"><span>迷ったら、動く。</span></section>
+<section class="panel"><span>できるかじゃなくて、やるか。</span></section>
+<section class="panel"><span>一歩踏み出す。</span></section>
+
+<div id="mainSite">
+
+
+<header class="header">
+  <div class="logo">Saotome Mai</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#Story">Story</a>
+    <a href="#about me">About</a>
+
+  </nav>
+</header>
+<section class="home">
+<div>
+<h1 class="main-title">
+  「<span>やってみる</span>」から<br>
+  <span class="br"></span>
+  始まる成長
+</h1>
+<p>やってみないとわからないがモットーです。</p>
+<p class="sub">WEB CREATOR<br>早乙女　真唯（そうとめ　まい）</p>
+</div>
+<img src="https://picsum.photos/300">
+</section>
+
+<!-- STORY -->
+<section>
+<h2 class="section-title">Story</h2>
+<div class="timeline">
+<div class="story-item" onclick="openModal(0)">
+<img src="foto/hoikuenn.jpg">
+<p>保育園</p>
+<span class="story-text">🌱 人見知りからスタート</span>
+</div>
+<div class="story-item" onclick="openModal(1)">
+<img src="foto/shougaku.jpg">
+<p>小学生</p>
+<span class="story-text">🎒 いろんなことに挑戦</span>
+</div>
+<div class="story-item" onclick="openModal(2)">
+<img src="foto/Ityuugaku.jpg">
+<p>中学生</p>
+<span class="story-text">🏐 部活に本気で向き合う</span>
+</div>
+<div class="story-item" onclick="openModal(3)">
+<img src="foto/koukou.jpg">
+<p>高校生</p>
+<span class="story-text">🤔 迷いの中で見つけたもの</span>
+</div>
+<div class="story-item" onclick="openModal(4)">
+<img src="foto/sennmonngakusei.jpg">
+<p>専門学生</p>
+<span class="story-text">💻 情報に出会った転機</span>
+</div>
+</div>
+</section>
+ 
+ 
+
+<!-- ABOUT -->
+<section>
+<h2 class="section-title">About </h2>
+
+<div class="card-container">
+
+<div class="info-card" onclick="openModal(0, 'about')">
+<img src="https://picsum.photos/200?1">
+<h3 class="modal-title">自己紹介</h3>
+</div>
+
+<div class="info-card" onclick="openModal(1, 'about')">
+<img src="https://picsum.photos/200?2">
+<h3 class="modal-title"> 強み</h3>
+</div>
+
+<div class="info-card" onclick="openModal(2, 'about')">
+<img src="foto/sukil.jpg">
+<h3 class="modal-title"> スキル</h3>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<!-- モーダル -->
+<div id="modal" class="modal" onclick="outsideClose(event)">
+<div class="modal-box">
+<span onclick="closeModal()">×</span>
+<h3 id="modal-title"></h3>
+<img id="modal-img" style="width:100%">
+<p id="modal-text"></p>
+</div>
+</div>
+
+
+
+
+
+<section class="panel last-panel" onclick="location.href='BUP/index2.html'">
+  <span>挑戦は、終わらない。</span>
+</section>
+<button id="topBtn">↑</button>
+<footer class="footer">
+  <p>© 2026 Saotome Mai</p>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+const panels = document.querySelectorAll(".panel");
+const mainSite = document.getElementById("mainSite");
+
+// ★ 最初から表示（←これが一番大事）
+mainSite.classList.add("show");
+
+// スクロールでパネル表示
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, {
+  threshold: 0.1
+});
+
+panels.forEach(panel => observer.observe(panel));
+
+
+// 🔽 モーダル系（そのまま）
+const data = [
+{title:"🌱 人見知りからのスタート",img:"foto/hoikuenn.jpg",text:`最初は不安でいっぱいでした。\n少しずつ、新しい世界が広がりました。`},
+{title:"🎒 いろんなことに挑戦",img:"foto/shougaku.jpg",text:`いろんなことに挑戦しました。\nできることが増えるのが楽しくなりました。`},
+{title:"🏐 部活に本気で向き合う",img:"foto/Ityuugaku.jpg",text:`バレーに本気で向き合いました。\n悔しさも全部、力になりました。`},
+{title:"🤔 迷いの中で見つけたもの",img:"foto/koukou.jpg",text:`普通科に進学しました。\n情報の授業でパソコンに触れ、ITに興味を持ちました。`},
+{title:"💻 ITの世界へ",img:"foto/sennmonngakusei.jpg",text:`情報に興味を持ち、この道を選びました。\n現在ITの基礎を学習中です。`}
+];
+
+const aboutData = [
+{title:"自己紹介",img:"https://picsum.photos/200?1",text:`📍 栃木県栃木市出身\n🚀  明るくポジティブな性格\n`},
+{title:"強み",img:"https://picsum.photos/200?2",text:`🧩継続力：出席率<span class="highlight">100%</span>を継続中  \n→ 毎日コツコツ努力を積み重ねています。\n<span class="sports">体育祭実行委員</span>・<span class="culture">文化祭実行委員</span>`},
+{title:"スキル",img:"foto/sukil.jpg",text:`・Webクリエイター能力試験エキスパート\n・情報検定　プログラムスキル\n・システムデザインスキル\n・基本スキル`}
+];
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　
+function openModal(index, type="story"){
+  document.getElementById("modal").style.display="flex";
+  const target = type==="about"?aboutData:data;
+  document.getElementById("modal-title").innerHTML=target[index].title;
+  document.getElementById("modal-img").src=target[index].img;
+  document.getElementById("modal-text").innerHTML=target[index].text;
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+function outsideClose(e){
+  if(e.target.id==="modal") closeModal();
+}
+
+
+// 🔽 トップボタン
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    topBtn.style.display = "block";
+  } else {
+    topBtn.style.display = "none";
+  }
+});
+
+topBtn.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+
+// 🔽 文字アニメーション
+document.querySelectorAll(".panel span").forEach(el => {
+  const text = el.textContent;
+  el.textContent = "";
+
+  text.split("").forEach((char, i) => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.style.animationDelay = `${i * 0.08}s`;
+    el.appendChild(span);
+  });
+});
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+/* ===== 共通 ===== */
+body {
+  margin: 0;
+  font-family: 'Kosugi Maru', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* ===== スクロール ===== */
+.panel {
+  height: 100vh;
+  background: linear-gradient(135deg, #0a1f44, #1e3c72);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+.panel.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== メイン ===== */
+#mainSite {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: 1s;
+}
+#mainSite.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== ヘッダー ===== */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  z-index: 1000;
+}
+
+.nav a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: black;
+}
+
+/* ===== HOME ===== */
+.home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 100px 50px;
+}
+
+.left {
+  max-width: 50%;
+}
+
+.name {
+  font-size: 32px;
+  font-family: 'Dela Gothic One', cursive;
+}
+
+.right img {
+  width: 300px;
+  border-radius: 20px;
+}
+
+/* ===== STORY ===== */
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  margin: 50px 0;
+}
+
+.timeline {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.story-item {
+  text-align: center;
+  cursor: pointer;
+}
+
+.story-item img {
+  border-radius: 50%;
+}
+
+/* ===== ABOUT ===== */
+.card-container {
+  display: flex;
+  justify-content: center; /* ←中央 */
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.info-card {
+  text-align: center;
+}
+
+.info-card img {
+  width: 150px;
+  border-radius: 15px;
+}
+
+/* ===== モーダル ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: white;
+  padding: 20px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+#modal-text {
+  white-space: pre-line;
+}
+
+.close {
+  cursor: pointer;
+}
+
+/* ===== フッター ===== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #eee;
+}
